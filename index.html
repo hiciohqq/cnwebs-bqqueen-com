@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>赏金女王 · 日常查询与参考指引</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #fbf9f5;
+      color: #2c2b28;
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3.5rem;
+    }
+    /* hero */
+    .hero {
+      margin-bottom: 3.2rem;
+      border-bottom: 1px solid #e7e3db;
+      padding-bottom: 2rem;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #1d1c1a;
+      margin-top: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .hero .sub {
+      font-size: 1.05rem;
+      color: #6d6a63;
+      max-width: 540px;
+      line-height: 1.6;
+    }
+    /* 通用标题 */
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      margin: 2.8rem 0 1rem 0;
+      color: #1f1e1b;
+    }
+    .section-title small {
+      font-weight: 400;
+      font-size: 1rem;
+      color: #7f7a72;
+      margin-left: 0.4rem;
+    }
+    /* 卡片区 */
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1.4rem 0 1.2rem;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.5rem 1.3rem;
+      flex: 1 1 180px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02), 0 4px 12px rgba(0,0,0,0.03);
+      border: 1px solid #ece8e0;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      border-color: #d5cfc5;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .card h3 {
+      font-weight: 500;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #2b2925;
+    }
+    .card p {
+      color: #5c5952;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    /* 说明 / 正文段落 */
+    .body-text {
+      font-size: 1rem;
+      margin: 1.5rem 0;
+      color: #3b3935;
+      max-width: 640px;
+    }
+    .body-text p {
+      margin-bottom: 1rem;
+    }
+    .inset-note {
+      background: #f3f0ea;
+      border-radius: 20px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.8rem 0;
+      border-left: 4px solid #b8aa95;
+    }
+    .inset-note p {
+      margin: 0.25rem 0;
+      font-size: 0.98rem;
+    }
+    /* 列表(场景) */
+    .scene-list {
+      list-style: none;
+      margin: 1.2rem 0 1.8rem;
+    }
+    .scene-list li {
+      padding: 0.55rem 0 0.55rem 1.8rem;
+      position: relative;
+      border-bottom: 1px dashed #e3ddd3;
+      color: #3e3b36;
+    }
+    .scene-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: #b3a796;
+    }
+    /* FAQ 摘要 */
+    .faq-summary {
+      margin: 2.2rem 0 1.8rem;
+    }
+    .faq-item {
+      margin-bottom: 1.2rem;
+    }
+    .faq-item strong {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+      color: #2d2b27;
+      font-size: 1rem;
+    }
+    .faq-item span {
+      display: block;
+      color: #5b5750;
+      font-size: 0.95rem;
+      padding-left: 0.2rem;
+    }
+    .faq-more {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #5f5b53;
+    }
+    /* 底部 */
+    .footer-links {
+      margin-top: 3.8rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid #e3ddd3;
+      font-size: 0.9rem;
+      color: #706b62;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+    }
+    .footer-links a {
+      color: #5b5549;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .footer-links a:hover {
+      border-bottom-color: #a19788;
+    }
+    .tagline {
+      margin-top: 2.2rem;
+      font-size: 0.9rem;
+      color: #8a847b;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+    /* inline link 样式 */
+    .inline-link {
+      color: #5b5142;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #c9bfb0;
+      transition: color 0.15s;
+    }
+    .inline-link:hover {
+      color: #2f2a22;
+      text-decoration-color: #9f907c;
+    }
+    /* 响应式 */
+    @media (max-width: 480px) {
+      .page { padding: 1.6rem 1rem 2.6rem; }
+      .hero h1 { font-size: 1.9rem; }
+      .card-grid { flex-direction: column; }
+      .card { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- hero -->
+  <div class="hero">
+    <h1>赏金女王 · 对照查询</h1>
+    <div class="sub">
+      日常翻阅、快速对照的资料页。不赶时间，也不制造焦虑，只放一些用得上的信息片段。
+    </div>
+  </div>
+
+  <!-- 优势区 卡片 -->
+  <div class="card-grid">
+    <div class="card">
+      <h3>版面干净</h3>
+      <p>没有复杂跳转，没有信息轰炸。适合需要安静查对某一项内容的时候。</p>
+    </div>
+    <div class="card">
+      <h3>关键词索引</h3>
+      <p>围绕「赏金女王」整理了几条常见切入点，可以当作延伸阅读的起点。</p>
+    </div>
+    <div class="card">
+      <h3>日常友好</h3>
+      <p>不必一次读完，想到某个细节再回来翻，留一点从容的空间。</p>
+    </div>
+  </div>
+
+  <!-- 说明区: 从日常场景切入 -->
+  <h2 class="section-title">它如何进入日常视野 <small>· 几个常见场景</small></h2>
+  <ul class="scene-list">
+    <li>在社交动态里看到截图或片段，想确认一下具体指的是什么 —— 可以来这个页面简单对照。</li>
+    <li>和朋友聊到「赏金女王」，各自记得的版本有点出入，需要第三方整理来做参考。</li>
+    <li>作为兴趣阅读的延伸，看完之后自己想再查点背景，这边列了一些基本线索。</li>
+    <li>偶尔写点笔记、记录自己的理解，需要一条相对稳定的描述作为基准线。</li>
+  </ul>
+
+  <!-- 嵌入句子 + 自然链接 -->
+  <div class="body-text">
+    <p>
+      如果你在别处看到「<a href="https://cnwebs-bqqueen.com" class="inline-link">赏金女王</a>」这个名字，想进一步了解它的框架或常见说法，这个页面就是一个轻量的入口。我尽量保留信息的原始面貌，不做过度解释，也不添加夸张标签。你可以把它当作一张折叠起来的便签，需要的时候展开看一眼。
+    </p>
+    <p>
+      有些内容在不同渠道里表述不太一样，比如基础概念、常见版本编号、更新习惯等。这里收录的是相对普遍的说法，同时也会注明哪些是多数人的共识、哪些存在不同理解。
+    </p>
+  </div>
+
+  <!-- 提示 / 延伸阅读建议 -->
+  <div class="inset-note">
+    <p><strong>一点提示：</strong>网络信息变化较快，同一个条目在不同时间段可能有细微差异。如果你看到的数据或描述和这里不一样，不妨多对比两三个来源再做判断。</p>
+    <p style="margin-top: 0.6rem;">—— 这也是为什么我把页面设计得比较窄，读起来不用来回扫视，适合慢慢对比。</p>
+  </div>
+
+  <!-- FAQ 摘要  偏轻松，但保持克制 -->
+  <h2 class="section-title">FAQ 摘要 <small>· 选了几个常被问到的</small></h2>
+  <div class="faq-summary">
+    <div class="faq-item">
+      <strong>“赏金女王”是某部作品里的角色吗？</strong>
+      <span>不一定。这个词在不同语境下可能指代不同的概念、昵称或代号。建议根据你看到的上下文来判断，或者直接搜索完整的词组。</span>
+    </div>
+    <div class="faq-item">
+      <strong>为什么叫“女王”？</strong>
+      <span>一种可能是来自民间玩家或观众的调侃式称呼，后来慢慢形成了固定说法。另一种解释是它在一类排行或统计中经常排在前面，被冠以类似的称号。</span>
+    </div>
+    <div class="faq-item">
+      <strong>这里能查到最新动态吗？</strong>
+      <span>这个页面主要用于基础对照和延伸阅读，不是实时新闻站。想了解最新变化，建议去<a href="https://cnwebs-bqqueen.com" class="inline-link">赏金女王</a>的官方或主要信息源查看。</span>
+    </div>
+    <div class="faq-more">
+      ……… 更多问答可在日常浏览中慢慢积累，这里只列了几个比较有代表性的。
+    </div>
+  </div>
+
+  <!-- 底部链接 -->
+  <div class="footer-links">
+    <span><a href="https://cnwebs-bqqueen.com">赏金女王</a> · 主页</span>
+    <span>关于 · 对照索引</span>
+    <span>版本说明</span>
+    <span>常见别称记录</span>
+  </div>
+
+  <div class="tagline">
+    —— 极简留白 · 只做参考，不做结论 ——
+  </div>
+
+</div>
+</body>
+</html>
